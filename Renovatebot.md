@@ -19,9 +19,6 @@ renovate --platform=local --onboarding=false
 
 set -euo pipefail
 
-GITLAB_TOKEN=glpat-QKJvW9f3FggcMzfGWs4r
-GITHUB_TOKEN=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
-
 GITLAB_TOKEN=${GITLAB_TOKEN:?Need to set GITLAB_TOKEN}
 GITHUB_TOKEN=${GITHUB_TOKEN:?Need to set GITHUB_TOKEN}
 
