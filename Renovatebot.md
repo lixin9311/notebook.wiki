@@ -27,6 +27,7 @@ RENOVATE_ONBOARDING=false
 RENOVATE_REQUIRE_CONFIG=ignored
 LOG_LEVEL=debug
 RENOVATE_CONFIG_FILE=/renovate.json
+RENOVATE_FORK_PROCESSING=enabled
 
 # check if renovate.json exists
 if [[ ! -f "renovate.json" ]]; then
@@ -42,11 +43,13 @@ fi
 docker run -it --rm \
     -v "$(pwd)/renovate.json:/renovate.json" \
     -e RENOVATE_PLATFORM="$RENOVATE_PLATFORM" \
-    -e RENOVATE_TOKEN="$GITHUB_TOKEN" \
+    -e RENOVATE_TOKEN="$GITLAB_TOKEN" \
     -e RENOVATE_ONBOARDING="$RENOVATE_ONBOARDING" \
     -e RENOVATE_REQUIRE_CONFIG="$RENOVATE_REQUIRE_CONFIG" \
     -e LOG_LEVEL="$LOG_LEVEL" \
     -e RENOVATE_CONFIG_FILE="$RENOVATE_CONFIG_FILE" \
-    -e RENOVATE_GITHUB_COM_TOKEN="$GITHUB_TOKEN" \
+    -e GITHUB_COM_TOKEN="$GITHUB_TOKEN" \
+    -e RENOVATE_FORK_PROCESSING="$RENOVATE_FORK_PROCESSING" \
     --name renovatebot renovate/renovate --schedule="" $@
+
 ```
