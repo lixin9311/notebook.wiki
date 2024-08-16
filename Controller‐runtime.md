@@ -1,6 +1,6 @@
 ## Trigger reconciliation manually
 
-``go
+```go
 func (r *GuestbookReconciler) SetupWithManager(mgr ctrl.Manager) error {
 	reconciliationSourceChannel := make(chan event.GenericEvent)
 	rawSrc := source.Channel(
